@@ -1,14 +1,13 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 import { handleGenerateRoadmap } from '@/app/actions/generate-roadmap';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Bot, Terminal, Loader2 } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { Bot, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton() {
@@ -28,7 +27,7 @@ function SubmitButton() {
 }
 
 export default function RoadmapForm() {
-    const [state, formAction] = useFormState(handleGenerateRoadmap, { roadmap: null, error: null });
+    const [state, formAction] = useActionState(handleGenerateRoadmap, { roadmap: null, error: null });
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
 
