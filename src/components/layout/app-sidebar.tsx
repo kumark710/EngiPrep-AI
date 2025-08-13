@@ -23,7 +23,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
   const pathname = usePathname();
 
   const desktopContent = (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
+    <aside className="fixed inset-y-0 left-0 z-10 hidden w-16 flex-col border-r bg-card sm:flex">
         <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
         <Link
             href="/dashboard"
@@ -40,7 +40,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                     href={item.href}
                     className={cn(
                     'flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-foreground md:h-8 md:w-8',
-                    pathname === item.href
+                    pathname.startsWith(item.href)
                         ? 'bg-primary text-primary-foreground'
                         : 'text-muted-foreground'
                     )}
@@ -49,7 +49,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                     <span className="sr-only">{item.label}</span>
                 </Link>
                 </TooltipTrigger>
-                <TooltipContent side="right">{item.label}</TooltipContent>
+                <TooltipContent side="right" className="bg-card text-foreground border-border">{item.label}</TooltipContent>
             </Tooltip>
             ))}
         </TooltipProvider>
@@ -58,32 +58,34 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
   );
 
   const mobileContent = (
-        <nav className="grid gap-6 text-lg font-medium p-6">
-             <Link
-                href="/dashboard"
-                className="group flex items-center gap-4 px-2.5 text-foreground"
-              >
-                <div className="h-10 w-10 shrink-0 items-center justify-center flex rounded-full bg-primary text-lg font-semibold text-primary-foreground">
-                    <Rocket className="h-6 w-6 transition-all group-hover:scale-110" />
-                </div>
-                <span className='font-headline'>EngiPrep AI</span>
-            </Link>
-            {navItems.map((item) => (
+        <div className="flex flex-col h-full">
+            <nav className="grid gap-2 text-lg font-medium p-4">
                 <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                    'flex items-center gap-4 px-2.5 transition-colors hover:text-foreground',
-                    pathname === item.href
-                    ? 'text-foreground font-semibold'
-                    : 'text-muted-foreground'
-                )}
+                    href="/dashboard"
+                    className="group flex items-center gap-4 px-2.5 text-foreground mb-4"
                 >
-                <item.icon className="h-5 w-5" />
-                {item.label}
+                    <div className="h-10 w-10 shrink-0 items-center justify-center flex rounded-full bg-primary text-lg font-semibold text-primary-foreground">
+                        <Rocket className="h-6 w-6 transition-all group-hover:scale-110" />
+                    </div>
+                    <span className='font-headline text-xl'>EngiPrep AI</span>
                 </Link>
-            ))}
-        </nav>
+                {navItems.map((item) => (
+                    <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                        'flex items-center gap-4 px-3 py-2 rounded-lg transition-colors hover:bg-muted',
+                        pathname.startsWith(item.href)
+                        ? 'bg-muted text-foreground font-semibold'
+                        : 'text-muted-foreground'
+                    )}
+                    >
+                    <item.icon className="h-5 w-5" />
+                    {item.label}
+                    </Link>
+                ))}
+            </nav>
+        </div>
     );
 
   if (isMobile) {

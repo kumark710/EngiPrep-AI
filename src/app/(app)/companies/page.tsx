@@ -59,7 +59,7 @@ export default function CompaniesPage() {
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {companies.map((company) => (
-              <Card key={company.name} className="hover:shadow-lg transition-shadow duration-300 flex flex-col bg-card/50 dark:bg-card/20 hover:bg-card/80 dark:hover:bg-card/40 border-primary/20 hover:border-primary/50">
+              <Card key={company.name} className="bg-card hover:bg-muted/50 hover:shadow-lg transition-all duration-300 flex flex-col group border hover:border-primary/50">
                 <CardHeader className="items-center text-center">
                   <Image
                     src={company.logo}

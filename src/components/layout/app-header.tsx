@@ -10,7 +10,7 @@ type AppHeaderProps = {
 
 export default function AppHeader({ title }: AppHeaderProps) {
     return (
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/95 backdrop-blur-sm px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button size="icon" variant="outline" className="sm:hidden">
@@ -18,7 +18,7 @@ export default function AppHeader({ title }: AppHeaderProps) {
                         <span className="sr-only">Toggle Menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="sm:max-w-xs p-0">
+                <SheetContent side="left" className="sm:max-w-xs p-0 bg-card">
                     <AppSidebar isMobile={true} />
                 </SheetContent>
             </Sheet>

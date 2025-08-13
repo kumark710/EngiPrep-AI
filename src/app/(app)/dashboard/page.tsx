@@ -1,7 +1,7 @@
 import { ArrowRight, BotMessageSquare, BookOpen, ClipboardCheck, Building2, CodeXml } from 'lucide-react';
 import Link from 'next/link';
 import AppHeader from '@/components/layout/app-header';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 const features = [
@@ -53,16 +53,18 @@ export default function DashboardPage() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
-             <Card key={feature.title} className="bg-card/50 dark:bg-card/20 hover:bg-card/80 dark:hover:bg-card/40 hover:shadow-lg transition-all duration-300 flex flex-col group border-primary/20 hover:border-primary/50">
+             <Card key={feature.title} className="bg-card hover:bg-muted/50 hover:shadow-lg transition-all duration-300 flex flex-col group border hover:border-primary/50">
               <CardHeader className="flex flex-row items-center gap-4 pb-4">
                 <div className='p-3 bg-primary/10 rounded-full'>
                   {feature.icon}
                 </div>
                 <CardTitle className="text-xl font-semibold">{feature.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1 flex flex-col justify-between">
+              <CardContent className="flex-1">
                 <CardDescription className="mb-4">{feature.description}</CardDescription>
-                <Button asChild variant="ghost" className="justify-start p-0 h-auto text-primary hover:text-primary/90 font-semibold">
+              </CardContent>
+              <CardContent>
+                 <Button asChild variant="ghost" className="justify-start p-0 h-auto text-primary hover:text-primary/90 font-semibold">
                   <Link href={feature.href}>
                     Explore Now <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
