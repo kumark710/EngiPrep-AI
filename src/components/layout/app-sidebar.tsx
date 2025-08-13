@@ -22,41 +22,42 @@ type AppSidebarProps = {
 export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
   const pathname = usePathname();
 
-  const content = (
-    <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-      <Link
-        href="/dashboard"
-        className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base mb-4"
-      >
-        <Rocket className="h-5 w-5 transition-all group-hover:scale-110" />
-        <span className="sr-only">EngiPrep AI</span>
-      </Link>
-      <TooltipProvider delayDuration={0}>
-        {navItems.map((item) => (
-          <Tooltip key={item.href}>
-            <TooltipTrigger asChild>
-              <Link
-                href={item.href}
-                className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-foreground md:h-8 md:w-8',
-                  pathname === item.href
-                    ? 'bg-accent text-accent-foreground'
-                    : 'text-muted-foreground'
-                )}
-              >
-                <item.icon className="h-5 w-5" />
-                <span className="sr-only">{item.label}</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">{item.label}</TooltipContent>
-          </Tooltip>
-        ))}
-      </TooltipProvider>
-    </nav>
+  const desktopContent = (
+    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
+        <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
+        <Link
+            href="/dashboard"
+            className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base mb-4"
+        >
+            <Rocket className="h-5 w-5 transition-all group-hover:scale-110" />
+            <span className="sr-only">EngiPrep AI</span>
+        </Link>
+        <TooltipProvider delayDuration={0}>
+            {navItems.map((item) => (
+            <Tooltip key={item.href}>
+                <TooltipTrigger asChild>
+                <Link
+                    href={item.href}
+                    className={cn(
+                    'flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-foreground md:h-8 md:w-8',
+                    pathname === item.href
+                        ? 'bg-accent text-accent-foreground'
+                        : 'text-muted-foreground'
+                    )}
+                >
+                    <item.icon className="h-5 w-5" />
+                    <span className="sr-only">{item.label}</span>
+                </Link>
+                </TooltipTrigger>
+                <TooltipContent side="right">{item.label}</TooltipContent>
+            </Tooltip>
+            ))}
+        </TooltipProvider>
+        </nav>
+    </aside>
   );
 
-  if (isMobile) {
-    return (
+  const mobileContent = (
         <nav className="grid gap-6 text-lg font-medium p-4">
              <Link
                 href="/dashboard"
@@ -83,12 +84,11 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                 </Link>
             ))}
         </nav>
-    )
+    );
+
+  if (isMobile) {
+    return mobileContent;
   }
 
-  return (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
-      {content}
-    </aside>
-  );
+  return desktopContent;
 }
