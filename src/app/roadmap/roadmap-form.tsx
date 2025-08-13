@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Bot, Loader2 } from 'lucide-react';
+import { Bot, Loader2, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton() {
@@ -20,7 +20,10 @@ function SubmitButton() {
                     Generating...
                 </>
             ) : (
-                'Generate Roadmap'
+                <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Generate Roadmap
+                </>
             )}
         </Button>
     );
@@ -43,10 +46,10 @@ export default function RoadmapForm() {
     
     return (
         <div className="max-w-4xl mx-auto">
-            <Card className="mb-8">
+            <Card className="mb-8 shadow-sm">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Bot className="h-6 w-6" />
+                    <CardTitle className="flex items-center gap-3 font-headline">
+                        <Bot className="h-8 w-8 text-primary" />
                         <span>Create Your Learning Path</span>
                     </CardTitle>
                     <CardDescription>
@@ -62,7 +65,7 @@ export default function RoadmapForm() {
                                 name="engineeringField"
                                 placeholder="e.g., Computer Science, Mechanical, Electronics"
                                 required
-                                className="mt-1"
+                                className="mt-2"
                             />
                         </div>
                         <SubmitButton />
@@ -71,13 +74,13 @@ export default function RoadmapForm() {
             </Card>
 
             {state.roadmap && (
-                <Card>
+                <Card className="shadow-sm">
                     <CardHeader>
-                        <CardTitle>Your Personalized Roadmap</CardTitle>
+                        <CardTitle className='font-headline'>Your Personalized Roadmap</CardTitle>
                         <CardDescription>Here is the AI-generated study plan for your engineering field.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="prose prose-blue dark:prose-invert max-w-none">
+                        <div className="prose prose-blue dark:prose-invert max-w-none text-foreground">
                             {state.roadmap.split('\n').map((line, index) => {
                                 if (line.startsWith('### ')) {
                                     return <h3 key={index} className="text-lg font-semibold mt-4 mb-2">{line.substring(4)}</h3>;

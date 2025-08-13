@@ -59,14 +59,14 @@ export default function CompaniesPage() {
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {companies.map((company) => (
-              <Card key={company.name} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
+              <Card key={company.name} className="hover:shadow-lg transition-shadow duration-300 flex flex-col bg-card/50 dark:bg-card/20 hover:bg-card/80 dark:hover:bg-card/40 border-primary/20 hover:border-primary/50">
                 <CardHeader className="items-center text-center">
                   <Image
                     src={company.logo}
                     alt={`${company.name} logo`}
                     width={80}
                     height={80}
-                    className="rounded-full mb-4 border"
+                    className="rounded-full mb-4 border-2 border-primary/20"
                     data-ai-hint={company.hint}
                   />
                   <CardTitle>{company.name}</CardTitle>
@@ -74,11 +74,11 @@ export default function CompaniesPage() {
                 <CardContent className="flex-1">
                   <CardDescription className="text-center">{company.description}</CardDescription>
                 </CardContent>
-                <CardFooter className="flex-col items-start">
-                  <p className="text-sm font-medium mb-2">Key Skills:</p>
+                <CardFooter className="flex-col items-start pt-4">
+                  <p className="text-sm font-medium mb-2 text-foreground/80">Key Skills:</p>
                   <div className="flex flex-wrap gap-2">
                     {company.skills.map((skill) => (
-                      <Badge key={skill} variant="secondary">{skill}</Badge>
+                      <Badge key={skill} variant="secondary" className='font-normal'>{skill}</Badge>
                     ))}
                   </div>
                 </CardFooter>

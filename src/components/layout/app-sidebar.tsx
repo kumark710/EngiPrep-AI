@@ -41,7 +41,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                     className={cn(
                     'flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-foreground md:h-8 md:w-8',
                     pathname === item.href
-                        ? 'bg-accent text-accent-foreground'
+                        ? 'bg-primary text-primary-foreground'
                         : 'text-muted-foreground'
                     )}
                 >
@@ -58,7 +58,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
   );
 
   const mobileContent = (
-        <nav className="grid gap-6 text-lg font-medium p-4">
+        <nav className="grid gap-6 text-lg font-medium p-6">
              <Link
                 href="/dashboard"
                 className="group flex items-center gap-4 px-2.5 text-foreground"
@@ -66,7 +66,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                 <div className="h-10 w-10 shrink-0 items-center justify-center flex rounded-full bg-primary text-lg font-semibold text-primary-foreground">
                     <Rocket className="h-6 w-6 transition-all group-hover:scale-110" />
                 </div>
-                <span>EngiPrep AI</span>
+                <span className='font-headline'>EngiPrep AI</span>
             </Link>
             {navItems.map((item) => (
                 <Link
@@ -75,7 +75,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
                 className={cn(
                     'flex items-center gap-4 px-2.5 transition-colors hover:text-foreground',
                     pathname === item.href
-                    ? 'text-foreground'
+                    ? 'text-foreground font-semibold'
                     : 'text-muted-foreground'
                 )}
                 >
