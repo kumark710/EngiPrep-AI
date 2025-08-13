@@ -1,0 +1,94 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { BotMessageSquare, BookOpen, ClipboardCheck, Building2, CodeXml, LayoutDashboard, Rocket } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
+const navItems = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/roadmap', label: 'AI Roadmap', icon: BotMessageSquare },
+  { href: '/resources', label: 'Study Resources', icon: BookOpen },
+  { href: '/mock-tests', label: 'Mock Tests', icon: ClipboardCheck },
+  { href: '/companies', label: 'Company Insights', icon: Building2 },
+  { href: '/coding', label: 'Coding Platform', icon: CodeXml },
+];
+
+type AppSidebarProps = {
+    isMobile?: boolean;
+}
+
+export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
+  const pathname = usePathname();
+
+  const content = (
+    <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
+      <Link
+        href="#"
+        className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base mb-4"
+      >
+        <Rocket className="h-5 w-5 transition-all group-hover:scale-110" />
+        <span className="sr-only">EngiPrep AI</span>
+      </Link>
+      <TooltipProvider delayDuration={0}>
+        {navItems.map((item) => (
+          <Tooltip key={item.href}>
+            <TooltipTrigger asChild>
+              <Link
+                href={item.href}
+                className={cn(
+                  'flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-foreground md:h-8 md:w-8',
+                  pathname === item.href
+                    ? 'bg-accent text-accent-foreground'
+                    : 'text-muted-foreground'
+                )}
+              >
+                <item.icon className="h-5 w-5" />
+                <span className="sr-only">{item.label}</span>
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right">{item.label}</TooltipContent>
+          </Tooltip>
+        ))}
+      </TooltipProvider>
+    </nav>
+  );
+
+  if (isMobile) {
+    return (
+        <nav className="grid gap-6 text-lg font-medium p-4">
+             <Link
+                href="#"
+                className="group flex items-center gap-4 px-2.5 text-foreground"
+              >
+                <div className="h-10 w-10 shrink-0 items-center justify-center flex rounded-full bg-primary text-lg font-semibold text-primary-foreground">
+                    <Rocket className="h-6 w-6 transition-all group-hover:scale-110" />
+                </div>
+                <span>EngiPrep AI</span>
+            </Link>
+            {navItems.map((item) => (
+                <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                    'flex items-center gap-4 px-2.5 transition-colors hover:text-foreground',
+                    pathname === item.href
+                    ? 'text-foreground'
+                    : 'text-muted-foreground'
+                )}
+                >
+                <item.icon className="h-5 w-5" />
+                {item.label}
+                </Link>
+            ))}
+        </nav>
+    )
+  }
+
+  return (
+    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
+      {content}
+    </aside>
+  );
+}
