@@ -1,75 +1,69 @@
-import { ArrowRight, BotMessageSquare, BookOpen, ClipboardCheck, Building2, CodeXml } from 'lucide-react';
-import Link from 'next/link';
-import AppHeader from '@/components/layout/app-header';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 
-const features = [
-  {
-    title: 'AI Roadmap Generator',
-    description: 'Get a personalized study plan based on your engineering field.',
-    icon: <BotMessageSquare className="h-8 w-8 text-primary" />,
-    href: '/roadmap',
-  },
-  {
-    title: 'Study Resources',
-    description: 'Access curated notes and materials for your subjects.',
-    icon: <BookOpen className="h-8 w-8 text-primary" />,
-    href: '/resources',
-  },
-  {
-    title: 'Mock Tests',
-    description: 'Practice with mock placement tests to sharpen your skills.',
-    icon: <ClipboardCheck className="h-8 w-8 text-primary" />,
-    href: '/mock-tests',
-  },
-  {
-    title: 'Company Insights',
-    description: 'Explore companies, market trends, and required skillsets.',
-    icon: <Building2 className="h-8 w-8 text-primary" />,
-    href: '/companies',
-  },
-  {
-    title: 'Coding Platform',
-    description: 'Practice coding problems in a dedicated environment.',
-    icon: <CodeXml className="h-8 w-8 text-primary" />,
-    href: '/coding',
-  },
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Rocket } from 'lucide-react';
+
+const engineeringFields = [
+    'Computer Science',
+    'Mechanical Engineering',
+    'Electronics Engineering',
+    'Civil Engineering',
+    'Chemical Engineering',
+    'Electrical Engineering',
 ];
 
-export default function Home() {
-  return (
-    <div className="flex flex-col h-full">
-      <AppHeader title="Dashboard" />
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 font-headline">
-            Welcome to EngiPrep AI
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Your all-in-one platform for acing placements, internships, and engineering exams.
-          </p>
-        </div>
+export default function WelcomePage() {
+    const [selectedField, setSelectedField] = useState<string>('');
+    const router = useRouter();
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <Card key={feature.title} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
-              <CardHeader className="flex flex-row items-center gap-4 pb-4">
-                {feature.icon}
-                <CardTitle className="text-xl">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col justify-between">
-                <CardDescription className="mb-4">{feature.description}</CardDescription>
-                <Button asChild variant="ghost" className="justify-start p-0 h-auto text-primary hover:text-primary/90">
-                  <Link href={feature.href}>
-                    Explore Now <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
+    const handleContinue = () => {
+        if (selectedField) {
+            localStorage.setItem('engineeringField', selectedField);
+            router.push('/dashboard');
+        }
+    };
+
+    return (
+        <div className="flex items-center justify-center min-h-screen bg-background p-4">
+            <Card className="w-full max-w-md">
+                <CardHeader className="text-center">
+                    <div className="mx-auto bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center mb-4">
+                        <Rocket className="h-8 w-8" />
+                    </div>
+                    <CardTitle className="text-2xl font-bold">Welcome to EngiPrep AI</CardTitle>
+                    <CardDescription>
+                        To get started, please select your field of engineering. This will help us personalize your learning experience.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="space-y-4">
+                        <Select onValueChange={setSelectedField} value={selectedField}>
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder="Select your branch..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {engineeringFields.map((field) => (
+                                    <SelectItem key={field} value={field}>
+                                        {field}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <Button
+                            onClick={handleContinue}
+                            disabled={!selectedField}
+                            className="w-full"
+                        >
+                            Continue
+                        </Button>
+                    </div>
+                </CardContent>
             </Card>
-          ))}
         </div>
-      </div>
-    </div>
-  );
+    );
 }

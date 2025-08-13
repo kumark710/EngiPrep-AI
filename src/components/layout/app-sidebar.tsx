@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/roadmap', label: 'AI Roadmap', icon: BotMessageSquare },
   { href: '/resources', label: 'Study Resources', icon: BookOpen },
   { href: '/mock-tests', label: 'Mock Tests', icon: ClipboardCheck },
@@ -25,7 +25,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
   const content = (
     <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
       <Link
-        href="#"
+        href="/dashboard"
         className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base mb-4"
       >
         <Rocket className="h-5 w-5 transition-all group-hover:scale-110" />
@@ -59,7 +59,7 @@ export default function AppSidebar({ isMobile = false }: AppSidebarProps) {
     return (
         <nav className="grid gap-6 text-lg font-medium p-4">
              <Link
-                href="#"
+                href="/dashboard"
                 className="group flex items-center gap-4 px-2.5 text-foreground"
               >
                 <div className="h-10 w-10 shrink-0 items-center justify-center flex rounded-full bg-primary text-lg font-semibold text-primary-foreground">
