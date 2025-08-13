@@ -23,7 +23,8 @@ export default function WelcomePage() {
 
     const handleContinue = () => {
         if (selectedField) {
-            localStorage.setItem('engineeringField', selectedField);
+            // Set a cookie that the middleware can read
+            document.cookie = `engineeringField=${selectedField}; path=/; max-age=60*60*24*365`;
             router.push('/dashboard');
         }
     };
