@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect, useActionState } from 'react';
@@ -8,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, Loader2, Send, User, Paperclip, X, Play, Square } from 'lucide-react';
+import { Bot, Loader2, Send, User, Paperclip, X, Play, Square, Mic, MicOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -32,16 +33,19 @@ function SubmitButton() {
 
 export default function ChatbotClient() {
     const [messages, setMessages] = useState<Message[]>([
-        { role: 'model', content: "Hello! I'm EngiPrep AI. How can I help you with your engineering studies today? You can also upload an image." },
+        { role: 'model', content: "Hello! I'm EngiPrep AI. How can I help you with your engineering studies today? You can also upload an image or use your voice." },
     ]);
     const [state, formAction] = useActionState(handleChat, { reply: null, audio: null, error: null });
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [playingAudio, setPlayingAudio] = useState<string | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const [isRecording, setIsRecording] = useState(false);
+    const recognitionRef = useRef<any>(null);
 
 
     useEffect(() => {
@@ -68,6 +72,41 @@ export default function ChatbotClient() {
             });
         }
     }, [messages]);
+    
+    useEffect(() => {
+        // @ts-ignore
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            recognitionRef.current = new SpeechRecognition();
+            recognitionRef.current.continuous = true;
+            recognitionRef.current.interimResults = true;
+            recognitionRef.current.onresult = (event: any) => {
+                let interimTranscript = '';
+                let finalTranscript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + ' ';
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                if (inputRef.current) {
+                    inputRef.current.value = finalTranscript + interimTranscript;
+                }
+            };
+            recognitionRef.current.onerror = (event: any) => {
+                console.error("Speech recognition error", event.error);
+                toast({
+                    variant: 'destructive',
+                    title: 'Voice Error',
+                    description: `An error occurred with voice recognition: ${event.error}`,
+                });
+                setIsRecording(false);
+            };
+        }
+    }, [toast]);
+
 
     const handleFormSubmit = (formData: FormData) => {
         const message = formData.get('message') as string;
@@ -103,6 +142,25 @@ export default function ChatbotClient() {
                 setImagePreview(reader.result as string);
             };
             reader.readAsDataURL(file);
+        }
+    };
+    
+    const toggleRecording = () => {
+        if (!recognitionRef.current) {
+            toast({
+                variant: 'destructive',
+                title: 'Browser Not Supported',
+                description: 'Your browser does not support voice recognition.',
+            });
+            return;
+        }
+
+        if (isRecording) {
+            recognitionRef.current.stop();
+            setIsRecording(false);
+        } else {
+            recognitionRef.current.start();
+            setIsRecording(true);
         }
     };
 
@@ -197,23 +255,37 @@ export default function ChatbotClient() {
                     <form ref={formRef} action={handleFormSubmit} className="flex w-full items-center gap-3">
                         <div className="flex-1 relative">
                             <Input
+                                ref={inputRef}
                                 name="message"
-                                placeholder="Type your message or upload an image..."
+                                placeholder="Type your message, upload an image, or use your voice..."
                                 autoComplete="off"
                                 disabled={useFormStatus().pending}
-                                className="pr-12"
+                                className="pr-24"
                             />
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-                                onClick={() => fileInputRef.current?.click()}
-                                disabled={useFormStatus().pending}
-                            >
-                                <Paperclip className="h-5 w-5" />
-                                <span className="sr-only">Attach file</span>
-                            </Button>
+                             <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
+                                <Button
+                                    type="button"
+                                    size="icon"
+                                    variant="ghost"
+                                    className="h-8 w-8"
+                                    onClick={() => fileInputRef.current?.click()}
+                                    disabled={useFormStatus().pending}
+                                >
+                                    <Paperclip className="h-5 w-5" />
+                                    <span className="sr-only">Attach file</span>
+                                </Button>
+                                <Button
+                                    type="button"
+                                    size="icon"
+                                    variant={isRecording ? 'destructive' : 'ghost'}
+                                    className="h-8 w-8"
+                                    onClick={toggleRecording}
+                                    disabled={useFormStatus().pending}
+                                >
+                                    {isRecording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                                    <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+                                </Button>
+                            </div>
                             <input
                                 type="file"
                                 ref={fileInputRef}
