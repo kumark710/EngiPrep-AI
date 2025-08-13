@@ -1,3 +1,4 @@
+
 'use server';
 
 import { chat } from "@/ai/flows/chat";
@@ -19,7 +20,7 @@ export async function handleChat(
     formData: FormData
 ) {
     try {
-        const message = formData.get('message') as string;
+        const message = (formData.get('message') as string) || '';
         const image = formData.get('image') as string | undefined;
         const historyString = formData.get('history') as string;
         const history = historyString ? JSON.parse(historyString) : [];
