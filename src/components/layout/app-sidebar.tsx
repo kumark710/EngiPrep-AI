@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BotMessageSquare, BookOpen, ClipboardCheck, Building2, CodeXml, LayoutDashboard, Rocket } from 'lucide-react';
+import { BotMessageSquare, BookOpen, ClipboardCheck, Building2, CodeXml, LayoutDashboard, Rocket, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/roadmap', label: 'AI Roadmap', icon: BotMessageSquare },
+  { href: '/chatbot', label: 'Chatbot', icon: MessageCircle },
   { href: '/resources', label: 'Study Resources', icon: BookOpen },
   { href: '/mock-tests', label: 'Mock Tests', icon: ClipboardCheck },
   { href: '/companies', label: 'Company Insights', icon: Building2 },
